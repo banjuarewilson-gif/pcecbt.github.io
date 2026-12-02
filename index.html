@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCE_CBT.com — Offline Computer-Based Testing Platform</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --royal: #1e3a8a;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --sky: #dbeafe;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--slate-100);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* TOP NAVIGATION */
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--royal);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--royal);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .nav-cta:hover {
+      background: var(--blue-dark);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: var(--white);
+      padding: 64px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #eff6ff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero-motto {
+      font-size: 1rem;
+      color: #bfdbfe;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 26px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .btn-primary:hover {
+      background: #4ade80;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-help {
+      font-size: 0.88rem;
+      color: #dbeafe;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(191, 219, 254, 0.25);
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    /* DOWNLOAD CARD IN HERO */
+    .download-card {
+      background: var(--white);
+      color: var(--navy);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.28);
+    }
+
+    .download-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .file-badge {
+      background: var(--sky);
+      color: var(--royal);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .offline-tag {
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .download-card h2 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .download-card p.desc {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      margin-bottom: 18px;
+    }
+
+    .spec-list {
+      list-style: none;
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 14px 0;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      color: var(--slate-700);
+    }
+
+    .spec-list strong {
+      color: var(--navy);
+    }
+
+    .btn-download-full {
+      width: 100%;
+      background: var(--blue);
+      color: var(--white);
+      padding: 14px 20px;
+      font-size: 1rem;
+    }
+
+    .btn-download-full:hover {
+      background: var(--blue-dark);
+    }
+
+    .download-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+      min-height: 22px;
+      text-align: center;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--slate-600);
+      font-size: 0.98rem;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .feature-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--sky);
+      color: var(--royal);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+    }
+
+    /* STEPS GRID */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--royal);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+    }
+
+    /* CONTACT & SUPPORT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .info-panel {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-panel h3 {
+      font-size: 1.2rem;
+      color: var(--royal);
+      margin-bottom: 6px;
+    }
+
+    .info-panel p.sub {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      margin-bottom: 18px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      display: block;
+    }
+
+    .contact-value {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .copy-mini {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      color: var(--royal);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .copy-mini:hover {
+      background: var(--sky);
+    }
+
+    .support-box {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* PREVIEW MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 920px;
+      height: 88vh;
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-bar {
+      background: var(--royal);
+      color: var(--white);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-bar-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .modal-bar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 7px 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .modal-btn-dl {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .modal-btn-close {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+    }
+
+    .preview-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: var(--slate-100);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .features-grid,
+      .steps-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 44px 0 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">PCE</span>
+        <span>PCE_CBT.com</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#download-section">Download</a>
+        <a href="#features">Features</a>
+        <a href="#how-to-use">How to Run</a>
+        <a href="#contact">Contact</a>
+        <a href="#download-section" class="nav-cta">Get offline_cbt.html</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO & DOWNLOAD SECTION -->
+  <section id="download-section" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill">100% Offline &bull; Zero Internet Required</span>
+        <h1>PCE_CBT Offline Examination Software</h1>
+        <p class="hero-motto">&ldquo;Have Faith In God&rdquo; and Think Big!</p>
+        <p class="lead">
+          Download <strong>offline_cbt.html</strong> directly to your phone or computer. Built for schools, teachers, and students with timers, question shuffling, an instant question converter, score history, and a built-in Math &amp; Physics calculator.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="heroDownloadBtn" class="btn btn-primary">
+            Download offline_cbt.html
+          </button>
+          <button type="button" id="openPreviewBtn" class="btn btn-secondary">
+            Live Preview in Browser
+          </button>
+        </div>
+        <div class="hero-help">
+          Need assistance? Contact the developer: <strong>WhatsApp 09044186277</strong> | <strong>Email: bazewilson2@gmail.com</strong>
+        </div>
+      </div>
+
+      <!-- DOWNLOAD CARD -->
+      <div class="download-card">
+        <div class="download-card-top">
+          <span class="file-badge">offline_cbt.html</span>
+          <span class="offline-tag">Works Without Data</span>
+        </div>
+        <h2>Offline CBT Package</h2>
+        <p class="desc">
+          Self-contained single-file CBT application ready to save, open in Chrome, and share via WhatsApp, Xender, or Bluetooth[cite: 1].
+        </p>
+
+        <ul class="spec-list">
+          <li><span>File Name</span><strong>offline_cbt.html</strong></li>
+          <li><span>Sample Bank Included</span><strong>60 Questions (Lit. in English SSS1)</strong>[cite: 1]</li>
+          <li><span>Tools Included</span><strong>Timer, Calculator, Admin Builder</strong>[cite: 1]</li>
+          <li><span>Internet Needed</span><strong>None after download</strong>[cite: 1]</li>
+        </ul>
+
+        <button type="button" id="cardDownloadBtn" class="btn btn-download-full">
+          Download Offline CBT (offline_cbt.html)
+        </button>
+        <div id="downloadStatus" class="download-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <main>
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Core Capabilities</span>
+          <h2>Everything Needed for Offline Testing</h2>
+          <p>Designed to run smoothly on phones, tablets, and laptops without external servers or databases[cite: 1].</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-badge">01</div>
+            <h3>Raw Question &amp; Key Converter</h3>
+            <p>Paste numbered questions, options A&ndash;D, and answer keys inside Admin Setup to convert them into an active CBT and export a shareable <code>.html</code> file[cite: 1].</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-badge">02</div>
+            <h3>Password-Protected Admin Panel</h3>
+            <p>Customize the school header title, default timer, question shuffling, and admin password with attempt-lock protection[cite: 1].</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-badge">03</div>
+            <h3>Flexible Exam Timers</h3>
+            <p>Supports 20, 25, 30, or 40-minute timed exams, custom admin durations, or Untimed Practice Mode with automatic submission when time expires[cite: 1].</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-badge">04</div>
+            <h3>Math &amp; Physics Calculator</h3>
+            <p>Includes a built-in scientific calculator supporting trigonometry (Deg), square roots, logarithms, powers, and physical constants (<em>g</em>, <em>c</em>, &pi;, <em>e</em>)[cite: 1].</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-badge">05</div>
+            <h3>Instant Grading &amp; Corrections</h3>
+            <p>Calculates percentage scores and grades immediately upon submission, displaying a full question-by-question review highlighting correct and missed answers[cite: 1].</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-badge">06</div>
+            <h3>Offline Score History &amp; Sharing</h3>
+            <p>Saves completed exam results locally on the device and lets students or teachers share formatted score summaries or the exam file via WhatsApp, Xender, or Bluetooth[cite: 1].</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO USE SECTION -->
+    <section id="how-to-use" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Quick Start Guide</span>
+          <h2>How to Download and Run Offline</h2>
+          <p>Follow these three steps after downloading <strong>offline_cbt.html</strong> to your phone or computer.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">Step 1</span>
+            <h3>Download the CBT File</h3>
+            <p>Click <strong>Download Offline CBT (offline_cbt.html)</strong> above. Your browser will save <code>offline_cbt.html</code> directly into your device&rsquo;s <strong>Downloads</strong> folder.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">Step 2</span>
+            <h3>Open in Chrome or Any Browser</h3>
+            <p>On Android or iPhone, open <strong>Chrome</strong> (or your browser), go to <strong>Downloads</strong>, and tap <code>offline_cbt.html</code> so all buttons, timers, and scripts run interactively.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">Step 3</span>
+            <h3>Take Exams or Customize Questions</h3>
+            <p>Students enter their Name, School, and Class to begin. Teachers can tap <strong>Admin Setup</strong> to load their own subject questions and export a customized <code>.html</code> file to share[cite: 1].</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & SUPPORT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Developer &amp; Support</span>
+          <h2>Get Help or Support the Project</h2>
+          <p>Reach out for custom school CBT setups, bulk question bank formatting, or technical assistance.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-panel">
+            <h3>Developer Contact Details</h3>
+            <p class="sub">Direct support for schools, educators, and administrators using PCE_CBT.</p>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">WhatsApp / Phone</span>
+                <span class="contact-value">09044186277</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <a href="https://wa.me/2349044186277" target="_blank" rel="noopener" class="copy-mini">Chat</a>
+                <button type="button" class="copy-mini" data-copy="09044186277">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Official Email</span>
+                <span class="contact-value">bazewilson2@gmail.com</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <a href="mailto:bazewilson2@gmail.com" class="copy-mini">Email</a>
+                <button type="button" class="copy-mini" data-copy="bazewilson2@gmail.com">Copy</button>
+              </div>
+            </div>
+            <p id="copyFeedback" style="font-size:0.82rem; color:#16a34a; font-weight:700; min-height:18px; margin-top:6px;"></p>
+          </div>
+
+          <div class="info-panel support-box">
+            <h3>Support &amp; Sponsorship</h3>
+            <p class="sub">If PCE_CBT helps your school or students prepare better, you can support ongoing offline educational tools.</p>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Bank / Wallet Provider</span>
+                <span class="contact-value">Opay</span>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Account Number</span>
+                <span class="contact-value">8067540152</span>
+              </div>
+              <button type="button" class="copy-mini" data-copy="8067540152">Copy Number</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Account Name</span>
+                <span class="contact-value">Wilson Banjuare Abang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PCE_CBT.com</strong> &mdash; Offline Computer-Based Testing Platform &bull; <em>&ldquo;Have Faith In God&rdquo; and Think Big!</em>
+      </div>
+      <div>
+        Developer: <strong>Wilson Banjuare A.</strong> &bull; WhatsApp: 09044186277
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIVE PREVIEW MODAL -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-window">
+      <div class="modal-bar">
+        <span id="previewModalTitle" class="modal-bar-title">Live Interactive Preview — offline_cbt.html</span>
+        <div class="modal-bar-actions">
+          <button type="button" id="modalDownloadBtn" class="modal-btn modal-btn-dl">Download File</button>
+          <button type="button" id="closePreviewBtn" class="modal-btn modal-btn-close">Close</button>
+        </div>
+      </div>
+      <iframe id="cbtPreviewFrame" class="preview-frame" title="Offline CBT Live Preview"></iframe>
+    </div>
+  </div>
+
+  <!-- EMBEDDED OFFLINE CBT FILE PAYLOAD -->
+  <script type="text/plain" id="cbtPayload"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCE_CBT.com</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(37, 99, 235, 0.2);
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 12px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+    .header p {
+      font-size: 0.85rem;
+      color: #dbeafe;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .timer-badge {
+      background: #172554;
+      border: 1px solid #60a5fa;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    .calc-toggle-btn {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .section {
+      padding: 20px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    .checkbox-row label {
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #f8fafc;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 180px;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+    .error-msg {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      width: 100%;
+    }
+    .btn-primary:active {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .btn-success {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+    .action-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .action-row .btn {
+      flex: 1;
+      min-width: 140px;
+      font-size: 0.9rem;
+      padding: 11px 12px;
+    }
+    .teacher-panel {
+      margin-top: 22px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+    }
+    .teacher-panel h3 {
+      font-size: 1rem;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+    .admin-contact-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: #0f172a;
+    }
+    .sub-box {
+      margin-top: 14px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .teacher-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .teacher-btns .btn {
+      flex: 1;
+      min-width: 145px;
+      font-size: 0.9rem;
+      padding: 11px 12px;
+    }
+    .student-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .calc-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #93c5fd;
+    }
+    .calc-screen {
+      width: 100%;
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 1.05rem;
+      text-align: right;
+      margin-bottom: 6px;
+    }
+    .calc-result {
+      font-family: monospace;
+      font-size: 0.92rem;
+      color: #4ade80;
+      text-align: right;
+      margin-bottom: 10px;
+      min-height: 20px;
+    }
+    .calc-constants {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .calc-const-btn {
+      background: #1e3a8a;
+      color: #dbeafe;
+      border: 1px solid #3b82f6;
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .calc-btn {
+      padding: 11px 4px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: #334155;
+      color: #ffffff;
+      touch-action: manipulation;
+    }
+    .calc-btn:active {
+      opacity: 0.8;
+    }
+    .calc-btn.op {
+      background: #2563eb;
+    }
+    .calc-btn.fn {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #bae6fd;
+    }
+    .calc-btn.clr {
+      background: #dc2626;
+    }
+    .calc-btn.eq {
+      background: #16a34a;
+    }
+    .topic-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.96rem;
+      color: #0f172a;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .option-btn.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+      font-weight: bold;
+    }
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-controls .btn {
+      flex: 1;
+      min-width: 100px;
+    }
+    .palette-title {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    @media (min-width: 540px) {
+      .palette-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+    .palette-item {
+      padding: 9px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+    }
+    .palette-item.answered {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .palette-item.current {
+      outline: 2px solid #0f172a;
+    }
+    .score-card {
+      text-align: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin: 6px 0;
+    }
+    .share-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .share-box .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+    .review-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .review-correct {
+      border-left: 5px solid #16a34a;
+      background: #f0fdf4;
+    }
+    .review-wrong {
+      border-left: 5px solid #dc2626;
+      background: #fef2f2;
+    }
+    .history-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+    }
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+    .history-empty {
+      text-align: center;
+      padding: 24px;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <h1 id="mainSchoolHeading">PCE_CBT</h1>
+        <p id="examSubtitle">First Term Examination - LITERATURE IN ENGLISH SSS1</p>
+        <p><small><i><q>Have Faith In God</q></i> and Think Big!</small></p>
+      </div>
+      <div class="header-right">
+        <button type="button" id="toggleCalcBtn" class="calc-toggle-btn hidden">Calculator</button>
+        <div id="timerDisplay" class="timer-badge hidden">30:00</div>
+      </div>
+    </div>
+
+    <!-- 1. LOGIN / REGISTRATION SCREEN -->
+    <div id="loginScreen" class="section">
+      <div id="loginError" class="error-msg hidden"></div>
+
+      <div class="form-group">
+        <label for="studentName">Student Full Name</label>
+        <input type="text" id="studentName" placeholder="Enter student full name (e.g. Wilson Baze)" />
+      </div>
+
+      <div class="form-group">
+        <label for="schoolName">School Name</label>
+        <input type="text" id="schoolName" placeholder="Enter school name (e.g. GHSchool Igode)" />
+      </div>
+
+      <div class="form-group">
+        <label for="studentClass">Class / Level</label>
+        <input type="text" id="studentClass" placeholder="Enter class (e.g. SSS1 / JSS3)" />
+      </div>
+
+      <div class="form-group">
+        <label for="examDuration">Exam Duration</label>
+        <select id="examDuration">
+          <option value="20">20 Minutes</option>
+          <option value="25">25 Minutes</option>
+          <option value="30" selected>30 Minutes (Standard)</option>
+          <option value="40">40 Minutes</option>
+          <option value="0">Untimed (Practice Mode)</option>
+        </select>
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary">Start Examination</button>
+
+      <div class="action-row">
+        <button type="button" id="historyBtn" class="btn btn-outline">Score History</button>
+        <button type="button" id="shareAppBtn" class="btn btn-outline">Share CBT File</button>
+        <button type="button" id="toggleTeacherBtn" class="btn btn-secondary">Admin Setup</button>
+      </div>
+      <p id="shareStatus" style="font-size: 0.82rem; color: #16a34a; margin-top: 6px; font-weight: bold; text-align: center;"></p>
+
+      <!-- IN-PAGE ADMIN PASSWORD BOX -->
+      <div id="adminAuthBox" class="teacher-panel hidden" style="margin-top: 12px;">
+        <h3>Enter Admin Password</h3>
+        <div class="form-group">
+          <label for="adminPassInput">Password</label>
+          <input type="password" id="adminPassInput" placeholder="Enter admin password (default:PCE)" />
+        </div>
+        <div class="teacher-btns">
+          <button type="button" id="confirmAdminPassBtn" class="btn btn-primary">Unlock Admin Setup</button>
+          <button type="button" id="cancelAdminPassBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+
+      <!-- ADMIN / TEACHER SETUP PANEL -->
+      <div id="teacherPanel" class="teacher-panel hidden">
+        <h3>Admin Setup: School Name, Timer, Shuffle &amp; Question Builder</h3>
+
+        <div class="admin-contact-box">
+          <strong>Contact Details:</strong><br />
+          WhatsApp: <strong>09044186277</strong> | Email: <strong>bazewilson2@gmail.com</strong>
+        </div>
+
+        <div class="form-group">
+          <label for="adminSchoolHeadingInput">School Name (Linked to Main Header H1)</label>
+          <input type="text" id="adminSchoolHeadingInput" value="PCE_CBT" placeholder="Enter school name for main header" />
+        </div>
+
+        <div class="form-group">
+          <label for="adminTimerMinutesInput">Default Exam Timer (Minutes - 0 for Untimed)</label>
+          <input type="number" id="adminTimerMinutesInput" min="0" max="300" value="30" />
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="adminShuffleCheckbox" />
+          <label for="adminShuffleCheckbox">Shuffle Questions on Exam Start</label>
+        </div>
+
+        <div class="teacher-btns" style="margin-bottom: 12px;">
+          <button type="button" id="openChangePassBtn" class="btn btn-outline">Change Password</button>
+        </div>
+        <p id="passChangeMsg" style="font-size: 0.84rem; margin-bottom: 10px; font-weight: bold; color: #15803d;"></p>
+
+        <div id="changePassBox" class="sub-box hidden">
+          <h3 style="margin-bottom: 8px;">Change Admin Password</h3>
+          <div class="form-group">
+            <label for="currentAdminPassInput">Current Password</label>
+            <input type="password" id="currentAdminPassInput" placeholder="Enter current password" />
+          </div>
+          <div class="form-group">
+            <label for="newAdminPassInput">New Password (at least 4 characters)</label>
+            <input type="password" id="newAdminPassInput" placeholder="Enter new password" />
+          </div>
+          <div class="form-group">
+            <label for="confirmNewAdminPassInput">Confirm New Password</label>
+            <input type="password" id="confirmNewAdminPassInput" placeholder="Re-enter new password" />
+          </div>
+          <div class="teacher-btns">
+            <button type="button" id="changeAdminPassBtn" class="btn btn-primary">Save New Password</button>
+            <button type="button" id="cancelChangePassBtn" class="btn btn-secondary">Close</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newSubtitleInput">Exam Header Title (Subject &amp; Class)</label>
+          <input type="text" id="newSubtitleInput" value="First Term Examination - LITERATURE IN ENGLISH SSS1" />
+        </div>
+
+        <div class="form-group">
+          <label for="defaultTopicInput">Default Topic Tag</label>
+          <input type="text" id="defaultTopicInput" value="General" />
+        </div>
+
+        <div class="form-group">
+          <label for="rawPasteBox">Paste Raw Questions &amp; Answer Key Below:</label>
+          <textarea id="rawPasteBox" placeholder="Paste questions 1-60, options A-D, and answer key (e.g. 1. A  2. B)..."></textarea>
+        </div>
+
+        <div class="teacher-btns">
+          <button type="button" id="applyAdminSettingsBtn" class="btn btn-secondary">Apply Admin Settings</button>
+          <button type="button" id="convertNowBtn" class="btn btn-primary">1. Convert into CBT</button>
+          <button type="button" id="downloadNewHtmlBtn" class="btn btn-success">2. Download Shareable .html</button>
+        </div>
+        <p id="converterMsg" style="font-size: 0.85rem; color: #15803d; margin-top: 8px; font-weight: bold;"></p>
+        <p style="font-size: 0.78rem; color: #475569; margin-top: 4px;">
+          After clicking <strong>Download Shareable .html</strong>, send that downloaded file via WhatsApp (as Document), Xender, or Bluetooth.<br />
+          Contact Details: WhatsApp <strong>09044186277</strong> | Email: <strong>bazewilson2@gmail.com</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. EXAM SCREEN -->
+    <div id="examScreen" class="section hidden">
+      <div class="student-bar">
+        <span><strong>Name:</strong> <span id="dispName"></span></span>
+        <span><strong>School:</strong> <span id="dispSchool"></span></span>
+        <span><strong>Class:</strong> <span id="dispClass"></span></span>
+      </div>
+
+      <!-- BUILT-IN MATH & PHYSICS CALCULATOR -->
+      <div id="calcPanel" class="calc-box hidden">
+        <div class="calc-header">
+          <span>Math &amp; Physics Calculator (Deg)</span>
+          <button type="button" id="closeCalcBtn" class="calc-const-btn">Hide</button>
+        </div>
+        <input type="text" id="calcDisplay" class="calc-screen" value="" placeholder="0" readonly />
+        <div id="calcResultLine" class="calc-result">Ans: 0</div>
+        <div class="calc-constants">
+          <button type="button" class="calc-const-btn" data-insert="9.81">g = 9.81</button>
+          <button type="button" class="calc-const-btn" data-insert="300000000">c = 3e8</button>
+          <button type="button" class="calc-const-btn" data-insert="pi">pi</button>
+          <button type="button" class="calc-const-btn" data-insert="e">e</button>
+          <button type="button" class="calc-const-btn" data-insert="ANS">ANS</button>
+        </div>
+        <div class="calc-grid">
+          <button type="button" class="calc-btn fn" data-fn="sin(">sin</button>
+          <button type="button" class="calc-btn fn" data-fn="cos(">cos</button>
+          <button type="button" class="calc-btn fn" data-fn="tan(">tan</button>
+          <button type="button" class="calc-btn fn" data-fn="sqrt(">sqrt</button>
+          <button type="button" class="calc-btn clr" data-act="clear">C</button>
+
+          <button type="button" class="calc-btn fn" data-fn="^2">x^2</button>
+          <button type="button" class="calc-btn op" data-insert="^">x^y</button>
+          <button type="button" class="calc-btn fn" data-fn="log(">log</button>
+          <button type="button" class="calc-btn fn" data-fn="ln(">ln</button>
+          <button type="button" class="calc-btn op" data-act="back">DEL</button>
+
+          <button type="button" class="calc-btn" data-insert="7">7</button>
+          <button type="button" class="calc-btn" data-insert="8">8</button>
+          <button type="button" class="calc-btn" data-insert="9">9</button>
+          <button type="button" class="calc-btn op" data-insert="/">/</button>
+          <button type="button" class="calc-btn fn" data-insert="(">(</button>
+
+          <button type="button" class="calc-btn" data-insert="4">4</button>
+          <button type="button" class="calc-btn" data-insert="5">5</button>
+          <button type="button" class="calc-btn" data-insert="6">6</button>
+          <button type="button" class="calc-btn op" data-insert="*">*</button>
+          <button type="button" class="calc-btn fn" data-insert=")">)</button>
+
+          <button type="button" class="calc-btn" data-insert="1">1</button>
+          <button type="button" class="calc-btn" data-insert="2">2</button>
+          <button type="button" class="calc-btn" data-insert="3">3</button>
+          <button type="button" class="calc-btn op" data-insert="-">-</button>
+          <button type="button" class="calc-btn eq" data-act="eval">=</button>
+
+          <button type="button" class="calc-btn" data-insert="0">0</button>
+          <button type="button" class="calc-btn" data-insert=".">.</button>
+          <button type="button" class="calc-btn fn" data-act="sign">+/-</button>
+          <button type="button" class="calc-btn op" data-insert="+">+</button>
+          <button type="button" class="calc-btn fn" data-insert="*10^">10^y</button>
+        </div>
+      </div>
+
+      <div id="topicBadge" class="topic-tag">Topic</div>
+      <div id="questionCounter" style="font-size: 0.85rem; color: #475569; margin-bottom: 4px;">Question 1 of 60</div>
+      <div id="questionText" class="question-text"></div>
+
+      <div id="optionsContainer" class="options-list"></div>
+
+      <div class="nav-controls">
+        <button type="button" id="prevBtn" class="btn btn-secondary">Previous</button>
+        <button type="button" id="nextBtn" class="btn btn-primary">Next</button>
+        <button type="button" id="submitBtn" class="btn btn-success">Submit Exams</button>
+      </div>
+
+      <div class="palette-title">Question Navigator (Tap any number to jump):</div>
+      <div id="questionPalette" class="palette-grid"></div>
+    </div>
+
+    <!-- 3. RESULT SCREEN -->
+    <div id="resultScreen" class="section hidden">
+      <div class="score-card">
+        <div style="font-size: 0.95rem; color: #475569;">Examination Completed</div>
+        <div id="finalScore" class="score-big">0 / 60</div>
+        <div id="finalPercent" style="font-size: 1.1rem; font-weight: bold; color: #16a34a;">0% - Grade: F</div>
+        <div id="resultMeta" style="margin-top: 10px; font-size: 0.88rem; color: #334155;"></div>
+      </div>
+
+      <div class="share-box">
+        <button type="button" id="shareResultBtn" class="btn btn-primary">Share Result / Scores</button>
+        <button type="button" id="resultHistoryBtn" class="btn btn-outline">Score History</button>
+        <button type="button" id="retakeBtn" class="btn btn-secondary">New Student / Retake</button>
+      </div>
+      <p id="resultShareStatus" style="font-size: 0.85rem; color: #16a34a; margin-bottom: 12px; font-weight: bold;"></p>
+
+      <h3 style="margin-bottom: 10px; font-size: 1rem;">Answer Review &amp; Corrections</h3>
+      <div id="reviewContainer"></div>
+    </div>
+
+    <!-- 4. SCORE HISTORY SCREEN -->
+    <div id="historyScreen" class="section hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <h2 style="font-size: 1.15rem; color: #1e3a8a;">Saved Score History</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="clearHistoryBtn" class="btn btn-danger" style="padding: 9px 14px; font-size: 0.88rem;">Clear History</button>
+          <button type="button" id="closeHistoryBtn" class="btn btn-secondary" style="padding: 9px 14px; font-size: 0.88rem;">Back</button>
+        </div>
+      </div>
+      <div id="confirmClearHistoryBox" class="sub-box hidden">
+        <p style="font-size: 0.88rem; font-weight: bold; margin-bottom: 8px;">Enter Admin Password to Clear Score History:</p>
+        <div class="form-group">
+          <input type="password" id="clearHistoryPassInput" placeholder="Enter admin password" />
+        </div>
+        <div class="teacher-btns">
+          <button type="button" id="confirmClearHistoryBtn" class="btn btn-danger">Confirm Clear</button>
+          <button type="button" id="cancelClearHistoryBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+      <p id="historyStatus" style="font-size: 0.85rem; color: #16a34a; margin-bottom: 10px; font-weight: bold;"></p>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION_BANK_START -->
+  <script id="questionBankScript">
+  var QUESTIONS = [
+  {
+    topic: "Introduction to Literature",
+    q: "1. Literature uses language as its medium",
+    options: ["music alone", "mathematical symbols", "paint and sculpture", "language"],
+    ans: 3
+  },
+  {
+    topic: "Introduction to Literature",
+    q: "2. Literature in its focused sense is imaginative writing with artistic merit",
+    options: ["imaginative writing with artistic merit", "unstructured conversation", "only factual reports", "ordinary lists"],
+    ans: 0
+  },
+  {
+    topic: "Forms of Literature",
+    q: "3. Oral literature is passed down by",
+    options: ["word of mouth", "printing presses", "email only", "written records only"],
+    ans: 0
+  },
+  {
+    topic: "Functions of Literature",
+    q: "4. The function that provides pleasure is",
+    options: ["instruction", "cultural preservation", "entertainment", "criticism"],
+    ans: 2
+  },
+  {
+    topic: "Functions of Literature",
+    q: "5. Literature that reflects society acts as a",
+    options: ["dictionary", "calculator", "map", "mirror"],
+    ans: 3
+  },
+  {
+    topic: "Elements of Literature",
+    q: "6. The central idea of a literary work is its",
+    options: ["setting", "plot", "theme", "diction"],
+    ans: 2
+  },
+  {
+    topic: "Elements of Literature",
+    q: "7. The sequence of events in a story is the",
+    options: ["style", "mood", "plot", "tone"],
+    ans: 2
+  },
+  {
+    topic: "Plot Structure",
+    q: "8. The beginning stage introducing characters and setting is",
+    options: ["exposition", "falling action", "climax", "resolution"],
+    ans: 0
+  },
+  {
+    topic: "Plot Structure",
+    q: "9. The highest point of tension in a plot is the",
+    options: ["exposition", "climax", "rising action", "resolution"],
+    ans: 1
+  },
+  {
+    topic: "Elements of Literature",
+    q: "10. The time and place of a story form its",
+    options: ["tone", "theme", "setting", "style"],
+    ans: 2
+  },
+  {
+    topic: "Literary Style",
+    q: "11. The author's choice of words is called",
+    options: ["characterization", "diction", "mood", "plot"],
+    ans: 1
+  },
+  {
+    topic: "Literary Style",
+    q: "12. The author's attitude toward a subject is the",
+    options: ["genre", "mood", "tone", "setting"],
+    ans: 2
+  },
+  {
+    topic: "Literary Style",
+    q: "13. The feeling created in the reader is the",
+    options: ["mood", "plot", "tone", "diction"],
+    ans: 0
+  },
+  {
+    topic: "Figures of Speech",
+    q: "14. A comparison using like or as is a",
+    options: ["oxymoron", "irony", "metaphor", "simile"],
+    ans: 3
+  },
+  {
+    topic: "Figures of Speech",
+    q: "15. A direct comparison stating one thing is another is a",
+    options: ["euphemism", "allusion", "simile", "metaphor"],
+    ans: 3
+  },
+  {
+    topic: "Figures of Speech",
+    q: "16. Giving human qualities to non-human things is",
+    options: ["personification", "hyperbole", "assonance", "paradox"],
+    ans: 0
+  },
+  {
+    topic: "Figures of Speech",
+    q: "17. Extreme exaggeration for emphasis is",
+    options: ["hyperbole", "alliteration", "euphemism", "metaphor"],
+    ans: 0
+  },
+  {
+    topic: "Sound Devices",
+    q: "18. Repetition of initial consonant sounds is",
+    options: ["assonance", "imagery", "irony", "alliteration"],
+    ans: 3
+  },
+  {
+    topic: "Figures of Speech",
+    q: "19. A mild expression replacing a harsh one is",
+    options: ["allusion", "simile", "euphemism", "paradox"],
+    ans: 2
+  },
+  {
+    topic: "Figures of Speech",
+    q: "20. A statement that seems contradictory but reveals truth is a",
+    options: ["simile", "paradox", "oxymoron", "alliteration"],
+    ans: 1
+  },
+  {
+    topic: "Genres of Literature",
+    q: "21. Prose is commonly organized into",
+    options: ["lines and stanzas", "acts and scenes", "sentences and paragraphs", "beats and bars"],
+    ans: 2
+  },
+  {
+    topic: "Genres of Literature",
+    q: "22. Poetry is commonly organized into",
+    options: ["lines and stanzas", "chapters and paragraphs", "acts and scenes", "sections and tables"],
+    ans: 0
+  },
+  {
+    topic: "Genres of Literature",
+    q: "23. Drama is designed primarily for",
+    options: ["performance", "silent reading only", "private letters", "news reporting"],
+    ans: 0
+  },
+  {
+    topic: "Elements of Drama",
+    q: "24. A long speech by a character alone revealing thoughts is a",
+    options: ["soliloquy", "dialogue", "rhyme", "stage direction"],
+    ans: 0
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "25. The play Antony and Cleopatra was written by",
+    options: ["J. B. Priestley", "William Shakespeare", "Robert Bolt", "Harper Lee"],
+    ans: 1
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "26. The three rulers in the triumvirate include Antony, Octavius and",
+    options: ["Eros", "Lepidus", "Enobarbus", "Pompey"],
+    ans: 1
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "27. Rome in Antony and Cleopatra is associated with",
+    options: ["mystery and fertility", "pleasure and excess", "indifference", "order and duty"],
+    ans: 3
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "28. Egypt in Antony and Cleopatra is associated with",
+    options: ["military order", "passion and pleasure", "law and discipline", "political restraint"],
+    ans: 1
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "29. The Battle of Actium is a",
+    options: ["naval battle", "land wedding", "peace treaty", "court trial"],
+    ans: 0
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "30. Antony's tragic conflict is chiefly between love and",
+    options: ["duty", "wealth", "education", "friendship"],
+    ans: 0
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "31. Cleopatra dies by means of",
+    options: ["a sword", "an asp", "poisoned wine", "fire"],
+    ans: 1
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "32. Octavius Caesar is characterized as cold and",
+    options: ["calculating", "generous", "careless", "timid"],
+    ans: 0
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "33. Enobarbus leaves Antony and later dies from",
+    options: ["fear of Cleopatra", "illness at sea", "joy", "guilt"],
+    ans: 3
+  },
+  {
+    topic: "Shakespearean Verse",
+    q: "34. Shakespeare's play is written mainly in",
+    options: ["rhyming couplets only", "free prose", "blank verse", "ballad stanzas"],
+    ans: 2
+  },
+  {
+    topic: "Shakespearean Verse",
+    q: "35. Blank verse is unrhymed",
+    options: ["hexameter couplets", "trochaic trimeter", "iambic pentameter", "prose paragraphs"],
+    ans: 2
+  },
+  {
+    topic: "Literary Devices",
+    q: "36. A hint of a future event is",
+    options: ["exposition", "foreshadowing", "resolution", "personification"],
+    ans: 1
+  },
+  {
+    topic: "Literary Devices",
+    q: "37. When audience knows more than a character, it is",
+    options: ["dramatic irony", "hyperbole", "simile", "verbal irony"],
+    ans: 0
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "38. The serpent imagery is associated with",
+    options: ["Lepidus", "Cleopatra", "Eros", "Octavia"],
+    ans: 1
+  },
+  {
+    topic: "Forms of Poetry",
+    q: "39. A long narrative poem is an example of",
+    options: ["dramatic prose", "lyric poetry", "comedy", "narrative poetry"],
+    ans: 3
+  },
+  {
+    topic: "Non-Fiction Genres",
+    q: "40. A biography is written by",
+    options: ["the subject about themself", "an audience member", "a fictional character", "someone other than the subject"],
+    ans: 3
+  },
+  {
+    topic: "Non-Fiction Genres",
+    q: "41. An autobiography is written by",
+    options: ["a stranger", "a playwright", "the person whose life is described", "a historian only"],
+    ans: 2
+  },
+  {
+    topic: "Elements of Drama",
+    q: "42. The subdivision of an act is a",
+    options: ["scene", "stanza", "paragraph", "chapter"],
+    ans: 0
+  },
+  {
+    topic: "Elements of Drama",
+    q: "43. Instructions about movement or tone in a play are",
+    options: ["rhyme scheme", "narrative voice", "stage directions", "dialogue"],
+    ans: 2
+  },
+  {
+    topic: "Forms of Drama",
+    q: "44. A play with a serious downfall is a",
+    options: ["comedy", "tragedy", "farce", "lyric"],
+    ans: 1
+  },
+  {
+    topic: "Forms of Drama",
+    q: "45. A light-hearted play often ending happily is a",
+    options: ["epic", "comedy", "elegy", "tragedy"],
+    ans: 1
+  },
+  {
+    topic: "Figures of Speech",
+    q: "46. An oxymoron places together",
+    options: ["two proper nouns", "similar meanings", "contradictory words", "a question and answer"],
+    ans: 2
+  },
+  {
+    topic: "Literary Devices",
+    q: "47. An indirect reference to a known person or event is",
+    options: ["assonance", "repetition", "allusion", "alliteration"],
+    ans: 2
+  },
+  {
+    topic: "Sound Devices",
+    q: "48. Repetition of vowel sounds within words is",
+    options: ["metaphor", "assonance", "alliteration", "irony"],
+    ans: 1
+  },
+  {
+    topic: "Elements of Literature",
+    q: "49. A character's struggle with opposing forces is",
+    options: ["rhyme", "conflict", "mood", "diction"],
+    ans: 1
+  },
+  {
+    topic: "Plot Structure",
+    q: "50. The end of a plot where conflict is resolved is",
+    options: ["rising action", "exposition", "climax", "resolution"],
+    ans: 3
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "51. The play's central theme includes power and",
+    options: ["commerce", "sports", "agriculture", "politics"],
+    ans: 3
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "52. Antony follows Cleopatra during the battle after her ships",
+    options: ["attack Rome", "arrive", "surrender to him", "flee"],
+    ans: 3
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "53. Cleopatra seeks to avoid being paraded in Rome by",
+    options: ["ending her life", "marrying Octavius", "surrendering her crown", "returning to Greece"],
+    ans: 0
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "54. The contrast between public and private life shows private passion's",
+    options: ["comic effect only", "public consequences", "lack of importance", "economic benefit"],
+    ans: 1
+  },
+  {
+    topic: "Antony and Cleopatra",
+    q: "55. The phrase 'Let Rome in Tiber melt' reflects Antony's",
+    options: ["fear of Lepidus", "passion for Cleopatra", "loyalty to Octavius", "love for Octavia"],
+    ans: 1
+  },
+  {
+    topic: "Functions of Literature",
+    q: "56. Literature can preserve a people's culture, language and",
+    options: ["trade routes", "history", "tax records", "weather"],
+    ans: 1
+  },
+  {
+    topic: "Literary Criticism",
+    q: "57. Critical thinking involves forming interpretations supported by",
+    options: ["evidence", "guesswork alone", "rumour", "personal preference only"],
+    ans: 0
+  },
+  {
+    topic: "Elements of Poetry",
+    q: "58. A poem's pattern of end sounds is its",
+    options: ["setting", "rhyme scheme", "plot", "stage direction"],
+    ans: 1
+  },
+  {
+    topic: "Elements of Poetry",
+    q: "59. A group of lines in a poem is a",
+    options: ["paragraph", "chapter", "scene", "stanza"],
+    ans: 3
+  },
+  {
+    topic: "Elements of Drama",
+    q: "60. A speech between two or more characters is",
+    options: ["soliloquy", "monologue only", "stage direction", "dialogue"],
+    ans: 3
+  }
+];
+  <\/script>
+  <!-- QUESTION_BANK_END -->
+
+  <script>
+    (function () {
+      var LOCKER_SALT = "PCE_CBT_2026_SALT_#91";
+      var PASS_STORAGE_KEY = "GHS_CBT_ADMIN_DIGEST_V2";
+      var HISTORY_STORAGE_KEY = "GHS_CBT_SCORE_HISTORY_V1";
+      var memoryHistory = [];
+      var memoryDigest = null;
+
+      function pad8Hex(num) {
+        var hex = (num >>> 0).toString(16);
+        while (hex.length < 8) {
+          hex = "0" + hex;
+        }
+        return hex;
+      }
+
+      function computePassDigest(plainPass) {
+        var input = LOCKER_SALT + "::" + String(plainPass || "");
+        var h1 = 0x811c9dc5;
+        var h2 = 0x01000193;
+        for (var i = 0; i < input.length; i++) {
+          var code = input.charCodeAt(i);
+          h1 = ((h1 ^ code) * 0x01000193) >>> 0;
+          h2 = (((h2 << 5) - h2) + code + i * 17) >>> 0;
+        }
+        return pad8Hex(h1) + pad8Hex(h2);
+      }
+
+      var DEFAULT_DIGEST = computePassDigest("945766");
+
+      var activeQuestions = [];
+      var currentIndex = 0;
+      var userAnswers = [];
+      var timerInterval = null;
+      var remainingSeconds = 0;
+      var studentInfo = { name: "", school: "", cls: "" };
+      var previousScreenId = "loginScreen";
+      var lastCalcAns = 0;
+      var failedAttempts = 0;
+      var lockoutUntil = 0;
+      var latestShareSummary = "";
+      var pendingAutoSubmit = false;
+
+      function getEl(id) {
+        return document.getElementById(id);
+      }
+
+      function onTap(el, handler) {
+        if (!el) return;
+        el.onclick = function (e) {
+          return handler.call(this, e);
+        };
+      }
+
+      window.onerror = function (msg, url, line) {
+        var status = getEl("shareStatus");
+        if (status) {
+          status.style.color = "#dc2626";
+          status.textContent = "Error (line " + line + "): " + msg;
+        }
+      };
+
+      function cleanSpaces(s) {
+        return String(s || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getActiveAdminDigest() {
+        if (memoryDigest) return memoryDigest;
+        try {
+          var saved = localStorage.getItem(PASS_STORAGE_KEY);
+          if (saved && saved.length >= 8) {
+            memoryDigest = saved;
+            return saved;
+          }
+        } catch (e) {}
+        return DEFAULT_DIGEST;
+      }
+
+      function saveNewAdminDigest(newDigest) {
+        DEFAULT_DIGEST = newDigest;
+        memoryDigest = newDigest;
+        try {
+          localStorage.setItem(PASS_STORAGE_KEY, newDigest);
+        } catch (e) {}
+      }
+
+      function checkAdminPassword(enteredPlain) {
+        var now = new Date().getTime();
+        if (now < lockoutUntil) {
+          var secsLeft = Math.ceil((lockoutUntil - now) / 1000);
+          return { ok: false, locked: true, secsLeft: secsLeft };
+        }
+
+        var matches = computePassDigest(enteredPlain) === getActiveAdminDigest();
+        if (matches) {
+          failedAttempts = 0;
+          lockoutUntil = 0;
+          return { ok: true, locked: false, secsLeft: 0 };
+        }
+
+        failedAttempts++;
+        if (failedAttempts >= 3) {
+          lockoutUntil = now + 15000;
+          failedAttempts = 0;
+          return { ok: false, locked: true, secsLeft: 15 };
+        }
+        return { ok: false, locked: false, secsLeft: 0 };
+      }
+
+      function showError(msg) {
+        var errBox = getEl("loginError");
+        if (!errBox) return;
+        if (msg) {
+          errBox.textContent = msg;
+          errBox.className = "error-msg";
+        } else {
+          errBox.className = "error-msg hidden";
+        }
+      }
+
+      function formatTime(sec) {
+        var safeSec = Math.max(0, sec);
+        var m = Math.floor(safeSec / 60);
+        var s = safeSec % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+      }
+
+      function degToRad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function calcSin(deg) {
+        var val = Math.sin(degToRad(deg));
+        return Math.abs(val) < 1e-12 ? 0 : val;
+      }
+
+      function calcCos(deg) {
+        var val = Math.cos(degToRad(deg));
+        return Math.abs(val) < 1e-12 ? 0 : val;
+      }
+
+      function calcTan(deg) {
+        var mod = ((deg % 180) + 180) % 180;
+        if (mod === 90) return NaN;
+        var val = Math.tan(degToRad(deg));
+        return Math.abs(val) < 1e-12 ? 0 : val;
+      }
+
+      function calcSqrt(x) {
+        return Math.sqrt(x);
+      }
+
+      function calcLog(x) {
+        return Math.log(x) / Math.LN10;
+      }
+
+      function calcLn(x) {
+        return Math.log(x);
+      }
+
+      function evaluateMathExpression(expr) {
+        var clean = cleanSpaces(expr);
+        if (!clean) return 0;
+
+        clean = clean
+          .replace(/\bANS\b/g, "(" + lastCalcAns + ")")
+          .replace(/\bpi\b/gi, "(" + Math.PI + ")")
+          .replace(/\be\b/g, "(" + Math.E + ")")
+          .replace(/sin\(/g, "calcSin(")
+          .replace(/cos\(/g, "calcCos(")
+          .replace(/tan\(/g, "calcTan(")
+          .replace(/sqrt\(/g, "calcSqrt(")
+          .replace(/log\(/g, "calcLog(")
+          .replace(/ln\(/g, "calcLn(")
+          .replace(/\^/g, "**");
+
+        var openCount = (clean.match(/\(/g) || []).length;
+        var closeCount = (clean.match(/\)/g) || []).length;
+        while (closeCount < openCount) {
+          clean += ")";
+          closeCount++;
+        }
+
+        if (!/^[0-9+\-*/().\s*calcSincoqrtgEPIeMath_]+$/.test(clean)) {
+          throw new Error("Invalid characters");
+        }
+
+        var fn = new Function("calcSin", "calcCos", "calcTan", "calcSqrt", "calcLog", "calcLn", "return (" + clean + ");");
+        var result = fn(calcSin, calcCos, calcTan, calcSqrt, calcLog, calcLn);
+        if (typeof result !== "number" || !isFinite(result)) {
+          throw new Error("Math error");
+        }
+        return Math.round(result * 1e10) / 1e10;
+      }
+
+      function appendToCalc(token) {
+        var disp = getEl("calcDisplay");
+        disp.value = disp.value + token;
+      }
+
+      function runCalcAction(act) {
+        var disp = getEl("calcDisplay");
+        var resEl = getEl("calcResultLine");
+
+        if (act === "clear") {
+          disp.value = "";
+          resEl.style.color = "#4ade80";
+          resEl.textContent = "Ans: " + lastCalcAns;
+          return;
+        }
+
+        if (act === "back") {
+          disp.value = disp.value.slice(0, -1);
+          return;
+        }
+
+        if (act === "sign") {
+          if (!disp.value) {
+            disp.value = "-";
+          } else if (disp.value.charAt(0) === "-") {
+            disp.value = disp.value.slice(1);
+          } else {
+            disp.value = "-" + disp.value;
+          }
+          return;
+        }
+
+        if (act === "eval") {
+          try {
+            var ans = evaluateMathExpression(disp.value);
+            lastCalcAns = ans;
+            resEl.style.color = "#4ade80";
+            resEl.textContent = "= " + ans;
+            disp.value = String(ans);
+          } catch (err) {
+            resEl.style.color = "#f87171";
+            resEl.textContent = "Error: Check expression";
+          }
+        }
+      }
+
+      function syncSchoolHeadingFromAdmin() {
+        var val = cleanSpaces(getEl("adminSchoolHeadingInput").value);
+        var finalHeading = val || "PCE_CBT";
+        getEl("mainSchoolHeading").textContent = finalHeading;
+        getEl("adminSchoolHeadingInput").value = finalHeading;
+        if (!cleanSpaces(getEl("schoolName").value) && val) {
+          getEl("schoolName").value = val;
+        }
+      }
+
+      function syncDurationSelectFromAdmin() {
+        var rawMins = parseInt(getEl("adminTimerMinutesInput").value, 10);
+        var mins = isNaN(rawMins) || rawMins < 0 ? 30 : rawMins;
+        getEl("adminTimerMinutesInput").value = mins;
+
+        var selectEl = getEl("examDuration");
+        var valStr = String(mins);
+        var found = false;
+        for (var i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value === valStr) {
+            selectEl.selectedIndex = i;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          var opt = document.createElement("option");
+          opt.value = valStr;
+          opt.textContent = mins === 0 ? "Untimed (Practice Mode)" : (mins + " Minutes (Admin Set)");
+          selectEl.appendChild(opt);
+          selectEl.value = valStr;
+        }
+      }
+
+      function toggleChangePasswordPopup() {
+        var box = getEl("changePassBox");
+        var msgEl = getEl("passChangeMsg");
+        if (box.className.indexOf("hidden") !== -1) {
+          box.className = "sub-box";
+          msgEl.textContent = "";
+          getEl("currentAdminPassInput").value = "";
+          getEl("newAdminPassInput").value = "";
+          getEl("confirmNewAdminPassInput").value = "";
+          getEl("currentAdminPassInput").focus();
+        } else {
+          box.className = "sub-box hidden";
+        }
+      }
+
+      function handleChangeAdminPassword() {
+        var curPass = getEl("currentAdminPassInput").value;
+        var newPass = getEl("newAdminPassInput").value;
+        var confPass = getEl("confirmNewAdminPassInput").value;
+        var msgEl = getEl("passChangeMsg");
+
+        var auth = checkAdminPassword(curPass);
+        if (auth.locked) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "Locked due to wrong attempts. Wait " + auth.secsLeft + "s.";
+          return;
+        }
+        if (!auth.ok) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "Current password is incorrect.";
+          return;
+        }
+        if (!newPass || newPass.length < 4) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "New password must be at least 4 characters.";
+          return;
+        }
+        if (newPass !== confPass) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "New password and confirmation do not match.";
+          return;
+        }
+
+        saveNewAdminDigest(computePassDigest(newPass));
+        getEl("currentAdminPassInput").value = "";
+        getEl("newAdminPassInput").value = "";
+        getEl("confirmNewAdminPassInput").value = "";
+        getEl("changePassBox").className = "sub-box hidden";
+        msgEl.style.color = "#15803d";
+        msgEl.textContent = "Admin password updated! Click 'Download Shareable .html' to save it in exported files.";
+      }
+
+      function applyAdminSettings() {
+        syncSchoolHeadingFromAdmin();
+        syncDurationSelectFromAdmin();
+        var shuffleOn = getEl("adminShuffleCheckbox").checked;
+        getEl("converterMsg").style.color = "#15803d";
+        getEl("converterMsg").textContent =
+          "Admin settings applied: Header H1 = '" + getEl("mainSchoolHeading").textContent +
+          "', Timer = " + (parseInt(getEl("adminTimerMinutesInput").value, 10) === 0 ? "Untimed" : getEl("adminTimerMinutesInput").value + " min") +
+          ", Shuffle = " + (shuffleOn ? "ON" : "OFF") + ".";
+      }
+
+      function cloneAndShuffleQuestions(sourceList, shouldShuffle) {
+        var copy = [];
+        for (var i = 0; i < sourceList.length; i++) {
+          copy.push({
+            topic: sourceList[i].topic,
+            q: sourceList[i].q,
+            options: sourceList[i].options.slice(0),
+            ans: sourceList[i].ans
+          });
+        }
+        if (!shouldShuffle) return copy;
+
+        for (var j = copy.length - 1; j > 0; j--) {
+          var randIdx = Math.floor(Math.random() * (j + 1));
+          var temp = copy[j];
+          copy[j] = copy[randIdx];
+          copy[randIdx] = temp;
+        }
+        return copy;
+      }
+
+      function loadScoreHistory() {
+        try {
+          var raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.length) {
+              memoryHistory = parsed;
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return memoryHistory.slice(0);
+      }
+
+      function saveScoreToHistory(entry) {
+        var list = loadScoreHistory();
+        list.unshift(entry);
+        memoryHistory = list;
+        try {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function renderScoreHistory() {
+        var list = loadScoreHistory();
+        var box = getEl("historyList");
+        if (!list.length) {
+          box.innerHTML = '<div class="history-empty">No saved exam records yet.</div>';
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < list.length; i++) {
+          var r = list[i];
+          html +=
+            '<div class="history-card">' +
+              '<div class="history-top">' +
+                '<span>' + (i + 1) + ". " + escapeHtml(r.name) + " (" + escapeHtml(r.cls) + ")</span>" +
+                '<span>' + escapeHtml(r.scoreText) + " - " + escapeHtml(r.pct) + "% (" + escapeHtml(r.grade) + ")</span>" +
+              '</div>' +
+              '<div style="font-size: 0.82rem; color: #475569; margin-top: 4px;">' +
+                'School: <strong>' + escapeHtml(r.school) + '</strong> | Exam: ' + escapeHtml(r.examTitle) +
+              '</div>' +
+              '<div style="font-size: 0.76rem; color: #64748b; margin-top: 2px;">' +
+                'Date: ' + escapeHtml(r.dateStr) +
+              '</div>' +
+            '</div>';
+        }
+        box.innerHTML = html;
+      }
+
+      function openHistoryScreen(fromScreenId) {
+        previousScreenId = fromScreenId || "loginScreen";
+        getEl("loginScreen").className = "section hidden";
+        getEl("examScreen").className = "section hidden";
+        getEl("resultScreen").className = "section hidden";
+        getEl("historyScreen").className = "section";
+        getEl("confirmClearHistoryBox").className = "sub-box hidden";
+        getEl("historyStatus").textContent = "";
+        renderScoreHistory();
+        window.scrollTo(0, 0);
+      }
+
+      function confirmClearScoreHistory() {
+        var statusEl = getEl("historyStatus");
+        var entered = getEl("clearHistoryPassInput").value;
+        var res = checkAdminPassword(entered);
+
+        if (res.locked) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = "Too many wrong attempts. Wait " + res.secsLeft + " seconds.";
+          return;
+        }
+        if (!res.ok) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = "Incorrect password. History was not cleared.";
+          return;
+        }
+
+        memoryHistory = [];
+        try {
+          localStorage.removeItem(HISTORY_STORAGE_KEY);
+        } catch (e) {}
+
+        getEl("clearHistoryPassInput").value = "";
+        getEl("confirmClearHistoryBox").className = "sub-box hidden";
+        renderScoreHistory();
+        statusEl.style.color = "#16a34a";
+        statusEl.textContent = "Score history cleared.";
+      }
+
+      var LETTER_MAP = { A: 0, B: 1, C: 2, D: 3 };
+
+      function letterToIdx(val) {
+        if (!val) return -1;
+        var t = cleanSpaces(val).toUpperCase();
+        if (t.length === 0) return -1;
+        var c = t.charAt(0);
+        if (LETTER_MAP.hasOwnProperty(c)) return LETTER_MAP[c];
+        if (t === "0" || t === "1" || t === "2" || t === "3") return parseInt(t, 10);
+        return -1;
+      }
+
+      function splitInlineOptions(line) {
+        var markers = ["A.", "B.", "C.", "D."];
+        var hits = [];
+        for (var i = 0; i < markers.length; i++) {
+          var pos = line.indexOf(markers[i]);
+          if (pos !== -1 && (pos === 0 || /\s/.test(line.charAt(pos - 1)))) {
+            hits.push({ pos: pos, len: markers[i].length });
+          }
+        }
+        if (hits.length < 2) {
+          hits = [];
+          var alt = ["A)", "B)", "C)", "D)"];
+          for (var j = 0; j < alt.length; j++) {
+            var pos2 = line.indexOf(alt[j]);
+            if (pos2 !== -1 && (pos2 === 0 || /\s/.test(line.charAt(pos2 - 1)))) {
+              hits.push({ pos: pos2, len: alt[j].length });
+            }
+          }
+        }
+        if (hits.length < 2) return null;
+
+        var opts = [];
+        for (var k = 0; k < hits.length; k++) {
+          var start = hits[k].pos + hits[k].len;
+          var end = (k + 1 < hits.length) ? hits[k + 1].pos : line.length;
+          opts.push(cleanSpaces(line.slice(start, end)));
+        }
+        return opts;
+      }
+
+      function parseRawQuestions(rawText, fallbackTopic) {
+        var linesRaw = String(rawText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+        var lines = [];
+        for (var i = 0; i < linesRaw.length; i++) {
+          var cleaned = cleanSpaces(linesRaw[i]);
+          if (cleaned !== "") lines.push(cleaned);
+        }
+
+        var merged = [];
+        var idx = 0;
+        while (idx < lines.length) {
+          if (/^\d{1,3}\.?$/.test(lines[idx]) && idx + 1 < lines.length && /^[A-Da-d0-3][.)]?$/.test(lines[idx + 1])) {
+            merged.push(lines[idx] + " " + lines[idx + 1]);
+            idx += 2;
+          } else {
+            merged.push(lines[idx]);
+            idx += 1;
+          }
+        }
+
+        var keyMap = {};
+        var qList = [];
+        var cur = null;
+        var activeTopic = cleanSpaces(fallbackTopic) || "General";
+
+        for (var r = 0; r < merged.length; r++) {
+          var line = merged[r];
+
+          if (/^(answer\s*key|answers|marking\s*scheme|solutions)$/i.test(line)) {
+            continue;
+          }
+
+          if (cur === null && qList.length === 0 && !/^\d{1,3}\.\s*/.test(line)) {
+            activeTopic = line;
+            continue;
+          }
+
+          var keyTokens = line.match(/\b(\d{1,3})\s*[.):\-]?\s*([A-Da-d0-3])\b/g);
+          var isKeyOnly =
+            keyTokens &&
+            !/^\d{1,3}\.\s*[A-Za-z"'(₦-].{6,}/.test(line) &&
+            line.replace(/\b\d{1,3}\s*[.):\-]?\s*[A-Da-d0-3]\b/g, "").replace(/[,;\s]/g, "").length === 0;
+
+          if (isKeyOnly) {
+            for (var kt = 0; kt < keyTokens.length; kt++) {
+              var pair = keyTokens[kt].match(/^(\d{1,3})\s*[.):\-]?\s*([A-Da-d0-3])$/);
+              if (pair) {
+                var qN = parseInt(pair[1], 10);
+                var aI = letterToIdx(pair[2]);
+                if (aI >= 0) keyMap[qN] = aI;
+              }
+            }
+            continue;
+          }
+
+          var inlineAns = line.match(/^(?:answer|ans|key)\s*[:\-]\s*(.+)$/i);
+          if (inlineAns && cur) {
+            cur.inlineAns = letterToIdx(inlineAns[1]);
+            continue;
+          }
+
+          var qMatch = line.match(/^(\d{1,3})\.\s*(.+)$/);
+          if (qMatch && (cur === null || cur.options.length > 0 || cur.inlineAns !== null || qList.length === 0)) {
+            if (cur) qList.push(cur);
+            cur = {
+              num: parseInt(qMatch[1], 10),
+              topic: activeTopic,
+              q: qMatch[1] + ". " + qMatch[2],
+              options: [],
+              inlineAns: null
+            };
+            continue;
+          }
+
+          if (!cur) continue;
+
+          var horiz = splitInlineOptions(line);
+          if (horiz) {
+            for (var h = 0; h < horiz.length; h++) cur.options.push(horiz[h]);
+            continue;
+          }
+
+          var singleOpt = line.match(/^([A-Da-d])[.)]\s*(.+)$/);
+          if (singleOpt && cur.options.length < 4) {
+            cur.options.push(cleanSpaces(singleOpt[2]));
+            continue;
+          }
+
+          if (cur.options.length > 0) {
+            cur.options[cur.options.length - 1] += " " + line;
+          } else {
+            cur.q += " " + line;
+          }
+        }
+
+        if (cur) qList.push(cur);
+
+        var finalArr = [];
+        for (var n = 0; n < qList.length; n++) {
+          var item = qList[n];
+          var opts = item.options.length ? item.options : ["Option A", "Option B", "Option C", "Option D"];
+          var rawAns = 0;
+          if (item.inlineAns !== null && item.inlineAns >= 0) {
+            rawAns = item.inlineAns;
+          } else if (keyMap.hasOwnProperty(item.num)) {
+            rawAns = keyMap[item.num];
+          }
+          var safeAns = Math.max(0, Math.min(rawAns, opts.length - 1));
+          finalArr.push({
+            topic: item.topic,
+            q: item.q,
+            options: opts,
+            ans: safeAns
+          });
+        }
+        return finalArr;
+      }
+
+      function convertQuestionsInApp() {
+        var raw = getEl("rawPasteBox").value;
+        var defTopic = getEl("defaultTopicInput").value;
+        var newSub = cleanSpaces(getEl("newSubtitleInput").value);
+
+        syncSchoolHeadingFromAdmin();
+        syncDurationSelectFromAdmin();
+
+        if (newSub) {
+          getEl("examSubtitle").textContent = newSub;
+        }
+
+        var parsed = parseRawQuestions(raw, defTopic);
+        if (!parsed.length) {
+          getEl("converterMsg").style.color = "#dc2626";
+          getEl("converterMsg").textContent = "No questions detected. Make sure questions are numbered like 1. Question...";
+          return false;
+        }
+
+        QUESTIONS = parsed;
+        getEl("converterMsg").style.color = "#15803d";
+        getEl("converterMsg").textContent =
+          "Success! Loaded " + QUESTIONS.length + " questions into the CBT. Click 'Download Shareable .html' to save for WhatsApp/Xender.";
+        return true;
+      }
+
+      function buildFullHtmlDocument() {
+        syncSchoolHeadingFromAdmin();
+        syncDurationSelectFromAdmin();
+
+        if (cleanSpaces(getEl("rawPasteBox").value) !== "") {
+          convertQuestionsInApp();
+        }
+
+        var h1Text = getEl("mainSchoolHeading").textContent;
+        getEl("adminSchoolHeadingInput").setAttribute("value", h1Text);
+        getEl("adminTimerMinutesInput").setAttribute("value", getEl("adminTimerMinutesInput").value);
+        if (getEl("adminShuffleCheckbox").checked) {
+          getEl("adminShuffleCheckbox").setAttribute("checked", "checked");
+        } else {
+          getEl("adminShuffleCheckbox").removeAttribute("checked");
+        }
+
+        var wasPanelOpen = getEl("teacherPanel").className.indexOf("hidden") === -1;
+        var wasAuthOpen = getEl("adminAuthBox").className.indexOf("hidden") === -1;
+        var wasPassOpen = getEl("changePassBox").className.indexOf("hidden") === -1;
+
+        getEl("teacherPanel").className = "teacher-panel hidden";
+        getEl("adminAuthBox").className = "teacher-panel hidden";
+        getEl("changePassBox").className = "sub-box hidden";
+        getEl("converterMsg").textContent = "";
+
+        var chunks = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          chunks.push(
+            "  {\n" +
+            "    topic: " + JSON.stringify(q.topic) + ",\n" +
+            "    q: " + JSON.stringify(q.q) + ",\n" +
+            "    options: " + JSON.stringify(q.options) + ",\n" +
+            "    ans: " + q.ans + "\n" +
+            "  }"
+          );
+        }
+        var jsCode = "  var QUESTIONS = [\n" + chunks.join(",\n") + "\n];";
+
+        var fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        var startTag = "<!-- QUESTION_BANK_START -->";
+        var endTag = "<!-- QUESTION_BANK_END -->";
+        var sPos = fullDoc.indexOf(startTag);
+        var ePos = fullDoc.indexOf(endTag);
+
+        if (sPos !== -1 && ePos !== -1) {
+          var replacement =
+            startTag + "\n" +
+            '  <script id="questionBankScript">\n' +
+            jsCode + "\n" +
+            "  <\/script>\n" +
+            "  " + endTag;
+          fullDoc = fullDoc.slice(0, sPos) + replacement + fullDoc.slice(ePos + endTag.length);
+        }
+
+        if (wasPanelOpen) getEl("teacherPanel").className = "teacher-panel";
+        if (wasAuthOpen) getEl("adminAuthBox").className = "teacher-panel";
+        if (wasPassOpen) getEl("changePassBox").className = "sub-box";
+
+        var fileName = cleanSpaces(getEl("mainSchoolHeading").textContent + "_" + getEl("examSubtitle").textContent)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_+|_+$/g, "") || "cbt_exam";
+
+        return { doc: fullDoc, fileName: fileName + ".html" };
+      }
+
+      function downloadShareableHtml() {
+        var built = buildFullHtmlDocument();
+        try {
+          var blob = new Blob([built.doc], { type: "text/html;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = built.fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url); } catch (e) {}
+          }, 1500);
+
+          getEl("converterMsg").style.color = "#15803d";
+          getEl("converterMsg").textContent =
+            "Saved '" + built.fileName + "'. Check your Downloads folder to share via WhatsApp, Xender, or Bluetooth.";
+        } catch (e) {
+          getEl("converterMsg").style.color = "#dc2626";
+          getEl("converterMsg").textContent =
+            "Direct download is restricted in this view. Open the file in Chrome to export.";
+        }
+      }
+
+      function shareCbtFile() {
+        var statusEl = getEl("shareStatus");
+        var built = buildFullHtmlDocument();
+        try {
+          if (typeof File !== "undefined" && navigator.canShare && navigator.share) {
+            var file = new File([built.doc], built.fileName, { type: "text/html" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({
+                title: built.fileName,
+                text: "Offline CBT Exam File: " + getEl("examSubtitle").textContent,
+                files: [file]
+              }).then(function () {
+                statusEl.style.color = "#16a34a";
+                statusEl.textContent = "CBT file shared successfully.";
+              }, function () {
+                downloadShareableHtml();
+              });
+              return;
+            }
+          }
+        } catch (e) {}
+
+        downloadShareableHtml();
+        statusEl.style.color = "#16a34a";
+        statusEl.textContent = "Prepared '" + built.fileName + "' for sharing via WhatsApp, Xender, or Bluetooth.";
+      }
+
+      function startExam() {
+        var nameVal = cleanSpaces(getEl("studentName").value);
+        var schoolVal = cleanSpaces(getEl("schoolName").value);
+        var classVal = cleanSpaces(getEl("studentClass").value);
+        var mins = parseInt(getEl("examDuration").value, 10);
+        var shouldShuffle = getEl("adminShuffleCheckbox").checked;
+
+        if (!nameVal || !schoolVal || !classVal) {
+          showError("Please enter Student Name, School Name, and Class before starting.");
+          return;
+        }
+
+        if (!QUESTIONS || !QUESTIONS.length) {
+          showError("No questions loaded in the CBT question bank.");
+          return;
+        }
+
+        showError("");
+        pendingAutoSubmit = false;
+        studentInfo = { name: nameVal, school: schoolVal, cls: classVal };
+        activeQuestions = cloneAndShuffleQuestions(QUESTIONS, shouldShuffle);
+
+        userAnswers = [];
+        for (var i = 0; i < activeQuestions.length; i++) {
+          userAnswers.push(null);
+        }
+        currentIndex = 0;
+
+        getEl("dispName").textContent = studentInfo.name;
+        getEl("dispSchool").textContent = studentInfo.school;
+        getEl("dispClass").textContent = studentInfo.cls;
+
+        getEl("loginScreen").className = "section hidden";
+        getEl("resultScreen").className = "section hidden";
+        getEl("historyScreen").className = "section hidden";
+        getEl("examScreen").className = "section";
+        getEl("toggleCalcBtn").className = "calc-toggle-btn";
+        getEl("calcPanel").className = "calc-box hidden";
+
+        if (timerInterval) {
+          clearInterval(timerInterval);
+        }
+        var timerBadge = getEl("timerDisplay");
+        if (mins > 0) {
+          remainingSeconds = mins * 60;
+          timerBadge.textContent = formatTime(remainingSeconds);
+          timerBadge.className = "timer-badge";
+          timerInterval = setInterval(function () {
+            remainingSeconds--;
+            timerBadge.textContent = formatTime(remainingSeconds);
+            if (remainingSeconds <= 0) {
+              clearInterval(timerInterval);
+              finalizeExam(true);
+            }
+          }, 1000);
+        } else {
+          timerBadge.textContent = "Untimed";
+          timerBadge.className = "timer-badge";
+        }
+
+        buildPalette();
+        renderQuestion();
+        window.scrollTo(0, 0);
+      }
+
+      function buildPalette() {
+        var palette = getEl("questionPalette");
+        palette.innerHTML = "";
+        for (var i = 0; i < activeQuestions.length; i++) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "palette-item";
+          btn.textContent = i + 1;
+          btn.setAttribute("data-idx", i);
+          onTap(btn, function () {
+            currentIndex = parseInt(this.getAttribute("data-idx"), 10);
+            renderQuestion();
+          });
+          palette.appendChild(btn);
+        }
+      }
+
+      function updatePalette() {
+        var items = getEl("questionPalette").children;
+        for (var i = 0; i < items.length; i++) {
+          var clsName = "palette-item";
+          if (userAnswers[i] !== null) {
+            clsName += " answered";
+          }
+          if (i === currentIndex) {
+            clsName += " current";
+          }
+          items[i].className = clsName;
+        }
+      }
+
+      function renderQuestion() {
+        var item = activeQuestions[currentIndex];
+        getEl("topicBadge").textContent = item.topic;
+        getEl("questionCounter").textContent = "Question " + (currentIndex + 1) + " of " + activeQuestions.length;
+        getEl("questionText").textContent = item.q;
+
+        var container = getEl("optionsContainer");
+        container.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+
+        for (var i = 0; i < item.options.length; i++) {
+          var optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.className = userAnswers[currentIndex] === i ? "option-btn selected" : "option-btn";
+          var prefix = letters[i] || (i + 1);
+          optBtn.textContent = prefix + ". " + item.options[i];
+          optBtn.setAttribute("data-opt", i);
+          onTap(optBtn, function () {
+            var chosen = parseInt(this.getAttribute("data-opt"), 10);
+            userAnswers[currentIndex] = chosen;
+            renderQuestion();
+          });
+          container.appendChild(optBtn);
+        }
+
+        getEl("prevBtn").disabled = (currentIndex === 0);
+        getEl("nextBtn").disabled = (currentIndex === activeQuestions.length - 1);
+        updatePalette();
+      }
+
+      function getGrade(pct) {
+        if (pct >= 75) return "A1 (Distinction)";
+        if (pct >= 70) return "B2 (Very Good)";
+        if (pct >= 65) return "B3 (Good)";
+        if (pct >= 50) return "C (Credit)";
+        if (pct >= 40) return "D/E (Pass)";
+        return "F9 (Fail)";
+      }
+
+      function finalizeExam(autoSubmitted) {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+        }
+
+        var score = 0;
+        var letters = ["A", "B", "C", "D"];
+        var reviewHtml = "";
+
+        for (var i = 0; i < activeQuestions.length; i++) {
+          var qObj = activeQuestions[i];
+          var chosen = userAnswers[i];
+          var isCorrect = (chosen === qObj.ans);
+          if (isCorrect) score++;
+
+          var chosenLabel = chosen !== null ? (letters[chosen] || (chosen + 1)) : "";
+          var ansLabel = letters[qObj.ans] || (qObj.ans + 1);
+          var yourText = chosen !== null ? (chosenLabel + ". " + qObj.options[chosen]) : "No Answer Selected";
+          var correctText = ansLabel + ". " + qObj.options[qObj.ans];
+
+          reviewHtml +=
+            '<div class="review-item ' + (isCorrect ? "review-correct" : "review-wrong") + '">' +
+              '<div style="font-weight: bold; margin-bottom: 4px;">' + (i + 1) + ". " + escapeHtml(qObj.q) + '</div>' +
+              '<div>Your Answer: <strong>' + escapeHtml(yourText) + '</strong></div>' +
+              (!isCorrect ? '<div style="color: #15803d; margin-top: 2px;">Correct Answer: <strong>' + escapeHtml(correctText) + '</strong></div>' : '') +
+            '</div>';
+        }
+
+        var total = activeQuestions.length;
+        var pct = total > 0 ? Math.round((score / total) * 100) : 0;
+        var grade = getGrade(pct);
+        var examTitle = getEl("examSubtitle").textContent;
+        var dateStr = new Date().toLocaleString();
+
+        getEl("finalScore").textContent = score + " / " + total;
+        getEl("finalPercent").textContent = pct + "% - Grade: " + grade;
+        getEl("resultMeta").innerHTML =
+          "<strong>Student:</strong> " + escapeHtml(studentInfo.name) +
+          " | <strong>Class:</strong> " + escapeHtml(studentInfo.cls) +
+          " | <strong>School:</strong> " + escapeHtml(studentInfo.school) +
+          (autoSubmitted ? " <em>(Auto-submitted on time-up)</em>" : "");
+        getEl("reviewContainer").innerHTML = reviewHtml;
+        getEl("resultShareStatus").textContent = "";
+
+        latestShareSummary =
+          getEl("mainSchoolHeading").textContent + " - CBT Result\n" +
+          "Exam: " + examTitle + "\n" +
+          "Name: " + studentInfo.name + "\n" +
+          "Class: " + studentInfo.cls + "\n" +
+          "School: " + studentInfo.school + "\n" +
+          "Score: " + score + " / " + total + " (" + pct + "%)\n" +
+          "Grade: " + grade + "\n" +
+          "Date: " + dateStr;
+
+        saveScoreToHistory({
+          name: studentInfo.name,
+          school: studentInfo.school,
+          cls: studentInfo.cls,
+          examTitle: examTitle,
+          scoreText: score + " / " + total,
+          pct: pct,
+          grade: grade,
+          dateStr: dateStr
+        });
+
+        getEl("examScreen").className = "section hidden";
+        getEl("historyScreen").className = "section hidden";
+        getEl("resultScreen").className = "section";
+        getEl("toggleCalcBtn").className = "calc-toggle-btn hidden";
+        getEl("calcPanel").className = "calc-box hidden";
+        window.scrollTo(0, 0);
+      }
+
+      function requestSubmitExam() {
+        if (pendingAutoSubmit) {
+          finalizeExam(true);
+          return;
+        }
+        var unanswered = 0;
+        for (var k = 0; k < userAnswers.length; k++) {
+          if (userAnswers[k] === null) unanswered++;
+        }
+        var proceed = true;
+        try {
+          var msg = unanswered > 0
+            ? "You still have " + unanswered + " unanswered question(s). Submit anyway?"
+            : "Are you sure you want to submit your test now?";
+          proceed = window.confirm(msg);
+        } catch (e) {
+          proceed = true;
+        }
+        if (proceed) {
+          finalizeExam(false);
+        }
+      }
+
+      function shareResultText() {
+        var statusEl = getEl("resultShareStatus");
+        if (!latestShareSummary) return;
+
+        try {
+          if (navigator.share) {
+            navigator.share({
+              title: "CBT Exam Result",
+              text: latestShareSummary
+            }).then(function () {
+              statusEl.style.color = "#16a34a";
+              statusEl.textContent = "Result shared.";
+            }, function () {});
+            return;
+          }
+        } catch (e) {}
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(latestShareSummary).then(function () {
+              statusEl.style.color = "#16a34a";
+              statusEl.textContent = "Result copied to clipboard! Paste into WhatsApp or SMS.";
+            }, function () {
+              statusEl.textContent = latestShareSummary;
+            });
+            return;
+          }
+        } catch (e2) {}
+
+        statusEl.textContent = latestShareSummary;
+      }
+
+      onTap(getEl("startBtn"), startExam);
+
+      onTap(getEl("prevBtn"), function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      onTap(getEl("nextBtn"), function () {
+        if (currentIndex < activeQuestions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        }
+      });
+
+      onTap(getEl("submitBtn"), requestSubmitExam);
+
+      onTap(getEl("retakeBtn"), function () {
+        getEl("resultScreen").className = "section hidden";
+        getEl("historyScreen").className = "section hidden";
+        getEl("examScreen").className = "section hidden";
+        getEl("loginScreen").className = "section";
+        getEl("studentName").value = "";
+        showError("");
+        window.scrollTo(0, 0);
+      });
+
+      onTap(getEl("shareResultBtn"), shareResultText);
+      onTap(getEl("shareAppBtn"), shareCbtFile);
+
+      onTap(getEl("historyBtn"), function () {
+        openHistoryScreen("loginScreen");
+      });
+
+      onTap(getEl("resultHistoryBtn"), function () {
+        openHistoryScreen("resultScreen");
+      });
+
+      onTap(getEl("closeHistoryBtn"), function () {
+        getEl("historyScreen").className = "section hidden";
+        getEl(previousScreenId).className = "section";
+        window.scrollTo(0, 0);
+      });
+
+      onTap(getEl("clearHistoryBtn"), function () {
+        getEl("confirmClearHistoryBox").className = "sub-box";
+        getEl("clearHistoryPassInput").value = "";
+        getEl("clearHistoryPassInput").focus();
+      });
+
+      onTap(getEl("cancelClearHistoryBtn"), function () {
+        getEl("confirmClearHistoryBox").className = "sub-box hidden";
+      });
+
+      onTap(getEl("confirmClearHistoryBtn"), confirmClearScoreHistory);
+
+      onTap(getEl("toggleTeacherBtn"), function () {
+        var panel = getEl("teacherPanel");
+        var authBox = getEl("adminAuthBox");
+        if (panel.className.indexOf("hidden") === -1) {
+          panel.className = "teacher-panel hidden";
+          return;
+        }
+        if (authBox.className.indexOf("hidden") === -1) {
+          authBox.className = "teacher-panel hidden";
+          return;
+        }
+        authBox.className = "teacher-panel";
+        getEl("adminPassInput").value = "";
+        getEl("adminPassInput").focus();
+      });
+
+      onTap(getEl("confirmAdminPassBtn"), function () {
+        var entered = getEl("adminPassInput").value;
+        var res = checkAdminPassword(entered);
+        if (res.locked) {
+          showError("Too many wrong admin attempts. Wait " + res.secsLeft + " seconds.");
+          return;
+        }
+        if (!res.ok) {
+          showError("Incorrect admin password.");
+          return;
+        }
+        showError("");
+        getEl("adminAuthBox").className = "teacher-panel hidden";
+        getEl("teacherPanel").className = "teacher-panel";
+      });
+
+      onTap(getEl("cancelAdminPassBtn"), function () {
+        getEl("adminAuthBox").className = "teacher-panel hidden";
+        getEl("adminPassInput").value = "";
+      });
+
+      onTap(getEl("openChangePassBtn"), toggleChangePasswordPopup);
+      onTap(getEl("cancelChangePassBtn"), function () {
+        getEl("changePassBox").className = "sub-box hidden";
+      });
+      onTap(getEl("changeAdminPassBtn"), handleChangeAdminPassword);
+      onTap(getEl("applyAdminSettingsBtn"), applyAdminSettings);
+      onTap(getEl("convertNowBtn"), convertQuestionsInApp);
+      onTap(getEl("downloadNewHtmlBtn"), downloadShareableHtml);
+
+      onTap(getEl("toggleCalcBtn"), function () {
+        var panel = getEl("calcPanel");
+        panel.className = (panel.className.indexOf("hidden") !== -1) ? "calc-box" : "calc-box hidden";
+      });
+
+      onTap(getEl("closeCalcBtn"), function () {
+        getEl("calcPanel").className = "calc-box hidden";
+      });
+
+      var calcButtons = document.querySelectorAll(".calc-btn, .calc-const-btn");
+      for (var b = 0; b < calcButtons.length; b++) {
+        onTap(calcButtons[b], function () {
+          var ins = this.getAttribute("data-insert");
+          var fn = this.getAttribute("data-fn");
+          var act = this.getAttribute("data-act");
+          if (ins !== null) appendToCalc(ins);
+          else if (fn !== null) appendToCalc(fn);
+          else if (act !== null) runCalcAction(act);
+        });
+      }
+    })();
+  <\/script>
+</body>
+</html></script>
+
+  <!-- HOST SITE CONTROLLER -->
+  <script>
+    (function () {
+      var OUTPUT_FILENAME = "offline_cbt.html";
+
+      function getCbtSourceCode() {
+        var payloadEl = document.getElementById("cbtPayload");
+        if (!payloadEl) return "";
+        return payloadEl.textContent.replace(/<\\\/script>/gi, "<" + "/script>");
+      }
+
+      function triggerDownload() {
+        var statusEl = document.getElementById("downloadStatus");
+        var code = getCbtSourceCode();
+        if (!code) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = "Unable to locate embedded CBT payload.";
+          return;
+        }
+
+        try {
+          var blob = new Blob([code], { type: "text/html;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = OUTPUT_FILENAME;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url); } catch (e) {}
+          }, 1500);
+
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "Downloaded '" + OUTPUT_FILENAME + "' — open it from Downloads in Chrome to run offline.";
+        } catch (err) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = "Browser blocked direct download. Open this page in Chrome or contact the developer.";
+        }
+      }
+
+      function openPreview() {
+        var modal = document.getElementById("previewModal");
+        var frame = document.getElementById("cbtPreviewFrame");
+        frame.srcdoc = getCbtSourceCode();
+        modal.classList.add("open");
+      }
+
+      function closePreview() {
+        var modal = document.getElementById("previewModal");
+        var frame = document.getElementById("cbtPreviewFrame");
+        modal.classList.remove("open");
+        frame.srcdoc = "";
+      }
+
+      document.getElementById("heroDownloadBtn").addEventListener("click", triggerDownload);
+      document.getElementById("cardDownloadBtn").addEventListener("click", triggerDownload);
+      document.getElementById("modalDownloadBtn").addEventListener("click", triggerDownload);
+      document.getElementById("openPreviewBtn").addEventListener("click", openPreview);
+      document.getElementById("closePreviewBtn").addEventListener("click", closePreview);
+
+      document.getElementById("previewModal").addEventListener("click", function (e) {
+        if (e.target === this) {
+          closePreview();
+        }
+      });
+
+      var copyBtns = document.querySelectorAll("[data-copy]");
+      for (var i = 0; i < copyBtns.length; i++) {
+        copyBtns[i].addEventListener("click", function () {
+          var val = this.getAttribute("data-copy");
+          var fb = document.getElementById("copyFeedback");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () {
+              fb.textContent = "Copied: " + val;
+              setTimeout(function () { fb.textContent = ""; }, 2500);
+            });
+          } else {
+            fb.textContent = "Value: " + val;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
